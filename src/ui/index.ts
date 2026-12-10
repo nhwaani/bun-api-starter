@@ -78,10 +78,14 @@ curl ${origin}/users/me \\
       <a href="https://railway.com/deploy/calm-warm">Deploy your own copy on Railway</a>
       in one click &mdash; PostgreSQL included, JWT auth built in.
     </p>
+    <p>
+      First time on Railway? <a href="https://railway.com?referralCode=kQklqx">Sign up and get $20 in free credits →</a>
+    </p>
   </div>
 
   <div class="footer">
-    <a href="https://railway.com/deploy/calm-warm">Bun API Starter</a> &mdash; MIT
+    <a href="https://railway.com/deploy/calm-warm">Bun API Starter</a> &mdash; MIT &mdash;
+    <a href="https://railway.com?referralCode=kQklqx">New to Railway? Get $20 in credits →</a>
   </div>
 </div>
 </body>

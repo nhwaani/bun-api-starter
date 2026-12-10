@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bun API Starter - Deploy a REST API in One Click</title>
+<meta name="description" content="Build and deploy a production-ready REST API with Bun, Hono, Drizzle ORM, PostgreSQL, and JWT auth. Deploy on Railway in one click.">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #0d1117; color: #c9d1d9; line-height: 1.6; }
+.container { max-width: 800px; margin: 0 auto; padding: 60px 20px; }
+h1 { font-size: 2.2rem; margin-bottom: 8px; color: #e6edf3; }
+h2 { font-size: 1.4rem; margin: 30px 0 12px; color: #e6edf3; }
+p { color: #8b949e; margin-bottom: 16px; font-size: 1.1rem; }
+.cta { background: #238636; color: #fff; border: none; border-radius: 8px; padding: 14px 28px; font-size: 1.1rem; cursor: pointer; display: inline-block; text-decoration: none; font-weight: 600; }
+.cta:hover { background: #2ea043; }
+.card { background: #161b22; border: 1px solid #30363d; border-radius: 8px; padding: 20px; margin-bottom: 16px; }
+.card h3 { font-size: 1.1rem; margin-bottom: 8px; color: #e6edf3; }
+code { font-family: 'JetBrains Mono', monospace; background: #0d1117; padding: 2px 6px; border-radius: 4px; font-size: 0.85rem; }
+.endpoint { display: flex; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid #21262d; }
+.method { display: inline-block; padding: 2px 8px; border-radius: 4px; font-weight: 600; font-size: 0.8rem; min-width: 50px; text-align: center; }
+.get { background: #1f6feb; color: #58a6ff; }
+.post { background: #238636; color: #3fb950; }
+.patch { background: #d29922; color: #d29922; }
+.path { font-family: monospace; color: #c9d1d9; }
+.desc { color: #8b949e; font-size: 0.85rem; }
+.stats { display: flex; gap: 20px; margin: 20px 0; }
+.stat { text-align: center; flex: 1; }
+.stat-num { font-size: 2rem; font-weight: 700; color: #e6edf3; display: block; }
+.stat-label { color: #8b949e; font-size: 0.85rem; }
+pre { background: #0d1117; border: 1px solid #30363d; border-radius: 6px; padding: 12px; overflow-x: auto; font-size: 0.85rem; }
+.footer { text-align: center; color: #484f58; font-size: 0.85rem; margin-top: 40px; padding-top: 20px; border-top: 1px solid #21262d; }
+a { color: #58a6ff; text-decoration: none; }
+a:hover { text-decoration: underline; }
+.green { color: #3fb950; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>⚡ Bun API Starter</h1>
+  <p style="font-size:1.2rem;color:#e6edf3;">
+    Deploy a production-grade REST API in <strong>one click</strong>.
+    <span class="green">PostgreSQL included, JWT auth built in.</span>
+  </p>
+
+  <a href="https://railway.com/deploy/calm-warm" class="cta">Deploy on Railway →</a>
+  <a href="https://bun-api-starter-production.up.railway.app" style="margin-left:12px;color:#8b949e;">Live Demo ↗</a>
+
+  <div class="stats">
+    <div class="stat"><span class="stat-num">Bun</span><span class="stat-label">Runtime</span></div>
+    <div class="stat"><span class="stat-num">Hono</span><span class="stat-label">Framework</span></div>
+    <div class="stat"><span class="stat-num">Postgres</span><span class="stat-label">Database</span></div>
+    <div class="stat"><span class="stat-num">JWT</span><span class="stat-label">Auth</span></div>
+  </div>
+
+  <div class="card">
+    <h3>API Endpoints</h3>
+    <div class="endpoint"><span class="method get">GET</span><span class="path">/health</span><span class="desc">DB connectivity status</span></div>
+    <div class="endpoint"><span class="method post">POST</span><span class="path">/auth/register</span><span class="desc">Create account → JWT</span></div>
+    <div class="endpoint"><span class="method post">POST</span><span class="path">/auth/login</span><span class="desc">Login → JWT</span></div>
+    <div class="endpoint"><span class="method get">GET</span><span class="path">/users/me</span><span class="desc">Profile (auth)</span></div>
+    <div class="endpoint"><span class="method patch">PATCH</span><span class="path">/users/me</span><span class="desc">Update profile (auth)</span></div>
+  </div>
+
+  <div class="card">
+    <h3>Try it in 2 minutes</h3>
+    <pre># 1. Click Deploy — Railway creates Postgres + Bun app
+# 2. Your API is live at https://your-project.up.railway.app
+
+# 3. Register
+curl -X POST https://your-app.railway.app/auth/register \
+  -H "Content-Type: application/json" \
+  -d '{"email":"user@test.com","password":"pass123","name":"You"}'
+
+# 4. Login to get your JWT token
+curl -X POST https://your-app.railway.app/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{"email":"user@test.com","password":"pass123"}'</pre>
+  </div>
+
+  <div class="card">
+    <h3>Why Bun + Hono + Drizzle?</h3>
+    <p><strong>Bun</strong> is 3x faster than Node, with built-in package management and TypeScript support. <strong>Hono</strong> is under 10KB and faster than Express. <strong>Drizzle</strong> gives you type-safe SQL without ORM magic.</p>
+    <p>Everything is typed, tested, and production-ready.</p>
+  </div>
+
+  <div style="text-align:center;margin:30px 0;">
+    <a href="https://railway.com/deploy/calm-warm" class="cta">Deploy Your Own →</a>
+    <p style="margin-top:12px;color:#8b949e;">
+      <a href="https://github.com/nhwaani/bun-api-starter">GitHub</a> ·
+      <a href="https://bun-api-starter-production.up.railway.app">Live Demo</a>
+    </p>
+  </div>
+
+  <div class="footer">
+    <p style="margin-bottom:4px;">
+      New to Railway? <a href="https://railway.com?referralCode=kQklqx">Sign up and get $20 in credits →</a>
+    </p>
+    <p>
+      <a href="https://railway.com/deploy/calm-warm">Bun API Starter</a> · MIT · 
+      <a href="https://github.com/nhwaani/bun-api-starter">Source</a>
+    </p>
+  </div>
+</div>
+</body>
+</html>

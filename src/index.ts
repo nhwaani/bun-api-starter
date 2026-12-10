@@ -6,6 +6,7 @@ import { auth } from './routes/auth.ts';
 import { users } from './routes/users.ts';
 import { health } from './routes/health.ts';
 import { rateLimit } from './middleware/rate-limit.ts';
+import { ui } from './ui/index.ts';
 
 const app = new Hono();
 
@@ -20,6 +21,7 @@ app.use(
 );
 
 // Public routes
+app.route('/', ui);
 app.route('/health', health);
 
 // Auth routes with rate limiting (20 req/min)

@@ -4,7 +4,7 @@ A production-grade REST API starter built with Bun, Hono, Drizzle ORM, and Postg
 
 Deploy in one click on Railway and get a running API with a Postgres database, ready to build on.
 
-[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/new/template?template=https://github.com/nhwaani/bun-api-starter&utm_source=github&utm_campaign=bun-api-starter)
+[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/calm-warm?utm_source=github&utm_campaign=bun-api-starter)
 
 ## Features
 
@@ -143,7 +143,7 @@ Content-Type: application/json
 
 1. Click the button below to deploy instantly:
 
-   [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/new/template?template=https://github.com/nhwaani/bun-api-starter&utm_source=github&utm_campaign=bun-api-starter)
+   [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/calm-warm?utm_source=github&utm_campaign=bun-api-starter)
 
 2. Railway creates a Postgres database and connects it automatically via `DATABASE_URL`
 3. Set `JWT_SECRET` in your Railway service variables (generate one with `openssl rand -base64 32`)

@@ -23,8 +23,7 @@ export const authMiddleware = createMiddleware<{ Variables: { userId: number; em
 
   const token = header.slice(7);
   try {
-    const { payload } = await verify(token, secret, 'HS256');
-    const jwt = payload as unknown as JwtPayload;
+    const jwt = await verify(token, secret, 'HS256') as unknown as JwtPayload;
     c.set('userId', jwt.sub);
     c.set('email', jwt.email);
     await next();
